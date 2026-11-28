@@ -106,6 +106,8 @@ See [ROADMAP.md](ROADMAP.md): supplier-quote comparison, cash-flow forecast, mar
 [pdf-tables-mcp](https://github.com/purkat0301-sys/pdf-tables-mcp) · [recon-kit](https://github.com/purkat0301-sys/recon-kit) ·
 [agent-skill-lint](https://github.com/purkat0301-sys/agent-skill-lint)
 
+Prefer a spreadsheet? Paid workbooks by the same author for the same tasks: [Landed Cost & Profit Calculator for Importers](https://purkat.gumroad.com/l/hcboye) (pairs with the `landed-cost` skill) · [Small Shop Inventory & Reorder Tracker](https://purkat.gumroad.com/l/gdtqrm) (pairs with the `reorder-point` skill). The skills themselves are free and complete without them.
+
 ## Contributing
 
 New skills and fixes are welcome. Each skill needs: a disclaimer, no hard-coded tax rates, tests for any script, and `agent-skill-lint skills --strict` passing. Run `pytest`.
