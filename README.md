@@ -70,15 +70,17 @@ The agent only loads a skill's full instructions when its `description` matches 
 
 ## Compared with the inspiration
 
-Inspired by the format and style of [anthropics/skills](https://github.com/anthropics/skills), the public Agent Skills repository. All content here is new and specific to importing and online selling.
+Inspired by the format of [anthropics/skills](https://github.com/anthropics/skills) (the public Agent Skills repository) and by [openaccountant/skills](https://github.com/openaccountant/skills) (open-source financial skills for agents). All content here is new and aimed at importers and online sellers.
 
-| | importer-skills | anthropics/skills |
-|---|---|---|
-| Domain | importer / e-commerce finance and stock | general: documents (docx, pdf, pptx, xlsx), design, development, communication |
-| Landed cost, reorder point, invoice checks | ✅ | ❌ (no such skills in its `skills/` folder) |
-| Scripts tested in CI | ✅ | see project |
-| Lint gate (`agent-skill-lint --strict`) | ✅ | see project |
-| Breadth and polish of general skills | small pack | ✅ much larger |
+| | importer-skills | openaccountant/skills | anthropics/skills |
+|---|---|---|---|
+| Focus | import costs, stock, supplier invoices | personal and small-business finance (44 skills per its description) | general: documents, design, development |
+| Landed cost with duty and import VAT | ✅ | ❌ not in its `business/` folder (it has `break-even-calc`, `pricing-optimizer`) | ❌ |
+| Reorder point / safety stock | ✅ | ❌ not in its `business/` folder | ❌ |
+| Supplier invoice check vs PO and register | ✅ | see project (`invoice-aging` covers receivables) | ❌ |
+| Month-end close checklist | ✅ | ✅ `month-end-close` | ❌ |
+| Payment-platform imports (Stripe, PayPal, Wise...) | ❌ | ✅ | ❌ |
+| Scripts tested in CI, lint gate, no-hard-coded-rates test | ✅ | see project | see project |
 
 ## FAQ
 
