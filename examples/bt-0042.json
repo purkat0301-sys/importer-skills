@@ -1,0 +1,37 @@
+{
+ "file": "bad_total_0042.pdf",
+ "meta": {
+  "pages": 1,
+  "has_text_layer": true,
+  "engine": "invoice-pdf-extractor-lite/0.1.0"
+ },
+ "doc_type": "invoice",
+ "invoice_no": "BT-0042",
+ "invoice_date": "2026-11-10",
+ "seller": "Quick Print Ltd",
+ "buyer": "Steppe Trading LLP",
+ "currency": "USD",
+ "subtotal": 55.0,
+ "vat": 6.6,
+ "total": 64.6,
+ "lines": [
+  {
+   "description": "Flyers A5",
+   "qty": 1000.0,
+   "unit_price": 0.04,
+   "amount": 40.0,
+   "ok": true
+  },
+  {
+   "description": "Stickers",
+   "qty": 500.0,
+   "unit_price": 0.03,
+   "amount": 15.0,
+   "ok": true
+  }
+ ],
+ "validation_ok": false,
+ "validation_issues": [
+  "subtotal + VAT (61.6) != total (64.6)"
+ ]
+}
