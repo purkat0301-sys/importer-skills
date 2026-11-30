@@ -1,11 +1,11 @@
 > **Import goods and sell online? Want your AI agent to do the landed-cost, reorder and invoice-checking maths properly instead of guessing? This is for you.**
-> importer-skills is a pack of four Agent Skills (SKILL.md folders) with small, tested, dependency-free scripts. Drop them into Claude Code or any agent that supports the Agent Skills format.
+> importer-skills is a pack of five Agent Skills (SKILL.md folders) with small, tested, dependency-free scripts. Drop them into Claude Code or any agent that supports the Agent Skills format.
 
 <div align="center">
 
 # importer-skills
 
-**Agent Skills for small importers and online sellers: landed cost, reorder point, invoice check, month-end checklist.**
+**Agent Skills for small importers and online sellers: landed cost, supplier quote comparison, reorder point, invoice check, month-end checklist.**
 
 [![CI](https://github.com/purkat0301-sys/importer-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/purkat0301-sys/importer-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -29,6 +29,7 @@ These skills tell the agent what to ask for, which formula to use, and to run a 
 | Skill | What the agent can do | Script |
 |---|---|---|
 | 📦 [`landed-cost`](skills/landed-cost/SKILL.md) | landed cost, unit cost, profit, margin, break-even and target price per SKU | `landed_cost.py` (exact decimals) |
+| ⚖️ [`supplier-quote-compare`](skills/supplier-quote-compare/SKILL.md) | rank supplier quotes for the quantity you need: MOQ and pack-size overbuy, price breaks, landed cost per unit, cash outlay, lead time, expiry | `compare_quotes.py` |
 | 🔔 [`reorder-point`](skills/reorder-point/SKILL.md) | safety stock, reorder point, days of cover, order quantity with MOQ and pack size | `reorder.py` |
 | 🧾 [`invoice-check`](skills/invoice-check/SKILL.md) | line maths, subtotal, VAT, total, duplicates, PO price and quantity check | `check_invoice.py` |
 | 🗓️ [`month-end-checklist`](skills/month-end-checklist/SKILL.md) | a dated close checklist with owners and evidence, deadlines left to the accountant | template + reference |
@@ -47,7 +48,7 @@ python importer-skills/skills/landed-cost/scripts/landed_cost.py --price 25 --co
 
 The rates in that last command are made-up example inputs. Then just ask your agent, for example *"Here is my shipment, what is the landed cost per SKU and what should I charge for 30% margin?"*
 
-<img src="docs/tree.png" alt="files in the pack and agent-skill-lint passing" width="900">
+<img src="docs/tree.png" alt="files in the pack (0.1.0, before supplier-quote-compare was added) and agent-skill-lint passing" width="900">
 
 ## How it works
 
@@ -92,13 +93,14 @@ Inspired by the format of [anthropics/skills](https://github.com/anthropics/skil
 
 ## Limitations
 
-- Four skills so far; English only.
+- Five skills so far; English only.
+- `supplier-quote-compare` compares price, landed cost, MOQ, lead time and validity only; quality, supplier reliability and payment terms are left to the user.
 - Invoice checks need structured lines (CSV or extractor JSON); they do not read PDFs themselves (use pdf-tables-mcp).
 - Reorder maths assumes past demand is representative (no seasonality).
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md): supplier-quote comparison, cash-flow forecast, marketplace payout reconciliation, price-change skill.
+See [ROADMAP.md](ROADMAP.md): cash-flow forecast, marketplace payout reconciliation, price-change skill.
 
 ## Related tools
 

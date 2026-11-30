@@ -10,7 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SK = ROOT / "skills"
 EX = ROOT / "examples"
-SKILLS = ["landed-cost", "reorder-point", "invoice-check", "month-end-checklist"]
+SKILLS = ["landed-cost", "reorder-point", "invoice-check", "month-end-checklist", "supplier-quote-compare"]
 
 
 def load(skill, script):
@@ -99,3 +99,42 @@ def test_invoice_check_reads_extractor_json(tmp_path):
 def test_agent_skill_lint_strict():
     out = subprocess.run(["agent-skill-lint", str(SK), "--strict"], capture_output=True, text=True)
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+def test_supplier_quote_compare_ranking_and_flags():
+    qc = load("supplier-quote-compare", "compare_quotes")
+    from datetime import date
+    res = qc.compare(qc.read_quotes(EX / "quotes.csv"), 600, need_by=45, today=date(2026, 11, 30))
+    by = {r["supplier"]: r for r in res}
+    # Alpha: MOQ 1000 in packs of 50 -> 1000 units; 2000-unit break not reached
+    a = by["Alpha Factory"]
+    assert a["order_qty"] == 1000 and a["unit_price"] == 6.2 and a["extra_units"] == 400
+    # hand calculation: cif = 6.20*0.14 + 2800*0.14/1000 = 0.868 + 0.392 = 1.26
+    # duty 5% = 0.063; VAT 12% of 1.323 = 0.15876; + other 0.10 -> 1.58176
+    assert a["landed_unit"] == 1.58 and a["outlay"] == 1581.76 and a["cost_per_needed_unit"] == 2.64
+    assert a["extra_cash"] == 632.70
+    b = by["Beta Trading"]
+    assert b["order_qty"] == 600 and b["extra_units"] == 0 and b["rank"] == 1
+    g = by["Gamma Supply"]
+    assert not g["on_time"] and g["expired"] and g["rank"] == 3
+    assert any("expired" in f for f in g["flags"]) and any("lead time 60" in f for f in g["flags"])
+
+
+def test_supplier_quote_compare_price_break_pack_and_errors(tmp_path):
+    qc = load("supplier-quote-compare", "compare_quotes")
+    rows = qc.read_quotes(EX / "quotes.csv")
+    res = {r["supplier"]: r for r in qc.compare(rows, 1990)}
+    assert res["Alpha Factory"]["order_qty"] == 2000 and res["Alpha Factory"]["unit_price"] == 5.8  # pack rounding reaches the break
+    assert res["Beta Trading"]["order_qty"] == 2000  # 1990 rounded up to packs of 20
+    only_break = [{"supplier": "X", "unit_price": "1", "min_qty": "500"}]
+    assert qc.compare(only_break, 100)[0]["order_qty"] == 500
+    with pytest.raises(ValueError):
+        qc.compare([{"supplier": "X", "unit_price": "1", "pack": "0"}], 10)
+    with pytest.raises(ValueError):
+        qc.compare([{"supplier": "X", "unit_price": "-1"}], 10)
+    with pytest.raises(ValueError):
+        qc.compare([{"supplier": "X", "unit_price": ""}], 10)
+    with pytest.raises(ValueError):
+        qc.compare(only_break, 0)
+    assert qc.main([str(EX / "quotes.csv"), "--need", "600", "--need-by-days", "45", "--today", "2026-11-30"]) == 0
+    assert qc.main([str(EX / "quotes.csv"), "--need", "abc"]) == 2

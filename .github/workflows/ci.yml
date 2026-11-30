@@ -22,3 +22,5 @@ jobs:
       - run: python -m pytest -q
       - name: README example
         run: python skills/landed-cost/scripts/landed_cost.py --price 25 --cost 9 --freight 300 --qty 200 --duty 10% --import-vat 12% --fee 15% | grep "12.94"
+      - name: README example (supplier-quote-compare)
+        run: python skills/supplier-quote-compare/scripts/compare_quotes.py examples/quotes.csv --need 600 --need-by-days 45 --today 2026-11-30 | grep "Beta Trading"

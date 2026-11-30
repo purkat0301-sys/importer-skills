@@ -1,0 +1,5 @@
+supplier,unit_price,fx,min_qty,moq,pack,freight,freight_per_unit,duty,import_vat,vat_recoverable,other,lead_days,valid_until,notes
+Alpha Factory,6.20,0.14,0,1000,50,2800,,5%,12%,no,0.10,35,2026-12-31,price break below
+Alpha Factory,5.80,0.14,2000,1000,50,2800,,5%,12%,no,0.10,35,2026-12-31,
+Beta Trading,6.90,0.14,0,300,20,1600,,5%,12%,no,0.10,21,2026-12-15,
+Gamma Supply,0.95,1,0,500,1,,0.12,5%,12%,no,0.10,60,2026-11-20,quoted in USD
